@@ -56,6 +56,7 @@ Real behaviour the tests document, which differs from common REST conventions:
 | 2 | `POST /booking` missing required fields | `500 Internal Server Error` | `400 Bad Request` with a validation message |
 | 3 | `DELETE /booking/{id}` | `201 Created` | `200 OK` or `204 No Content` |
 | 4 | `GET /ping` | `201 Created` | `200 OK` |
+| 5 | `POST /booking` with `Accept: application/json, text/json, ...` (a valid list) | `418 I'm a teapot` | `200 OK`, or `406 Not Acceptable` only if no listed type is supported |
 
 ## Roadmap
 

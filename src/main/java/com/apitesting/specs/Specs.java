@@ -18,7 +18,10 @@ public final class Specs {
         return new RequestSpecBuilder()
                 .setBaseUri(Config.baseUrl())
                 .setContentType(ContentType.JSON)
-                .setAccept(ContentType.JSON)
+                // Plain string on purpose: ContentType.JSON would send
+                // "application/json, application/javascript, text/javascript, text/json",
+                // and POST /booking rejects anything but exactly "application/json" with 418.
+                .setAccept("application/json")
                 // Prints the full request + response only when the server answers 4xx/5xx.
                 .addFilter(new ErrorLoggingFilter())
                 .build();
