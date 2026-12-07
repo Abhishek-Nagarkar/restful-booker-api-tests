@@ -1,0 +1,35 @@
+name: API Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  schedule:
+    - cron: "30 3 * * *"      # daily 09:00 IST, catches API changes even without commits
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "Suite to run (smoke or regression)"
+        default: "regression"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Run tests
+        run: mvn -B test -Dsuite=${{ github.event.inputs.suite || 'regression' }}
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/
