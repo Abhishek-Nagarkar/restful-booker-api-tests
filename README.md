@@ -1,6 +1,6 @@
 # Restful-Booker API Test Framework
 
-![API Tests](https://github.com/<your-username>/restful-booker-api-tests/actions/workflows/api-tests.yml/badge.svg)
+![API Tests](https://github.com/Abhishek-Nagarkar/restful-booker-api-tests/actions/workflows/api-tests.yml/badge.svg)
 
 Automated API tests for the [Restful-Booker](https://restful-booker.herokuapp.com/apidoc/index.html) hotel booking API, built with **Java 17, REST Assured, TestNG and Maven**, running on **GitHub Actions**.
 
