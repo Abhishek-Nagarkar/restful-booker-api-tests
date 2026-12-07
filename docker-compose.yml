@@ -1,0 +1,7 @@
+# Run your own Restful-Booker:   docker compose up -d
+# Then test against it:          mvn test -Denv=local
+services:
+  restful-booker:
+    image: mwinteringham/restfulbooker:latest
+    ports:
+      - "3001:3001"

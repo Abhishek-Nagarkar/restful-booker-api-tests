@@ -1,0 +1,17 @@
+[
+  {
+    "name": "API returned an unexpected status code",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*Expected status code.*"
+  },
+  {
+    "name": "Response body did not match",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*(JSON path|did not match|expected \\[).*"
+  },
+  {
+    "name": "Network / infrastructure problem",
+    "matchedStatuses": ["broken", "failed"],
+    "messageRegex": ".*(Timeout|timed out|Connection refused|UnknownHost).*"
+  }
+]

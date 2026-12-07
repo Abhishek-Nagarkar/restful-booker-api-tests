@@ -3,6 +3,7 @@ package com.apitesting.tests;
 import com.apitesting.data.BookingFactory;
 import com.apitesting.models.Booking;
 import com.apitesting.models.CreateBookingResponse;
+import io.qameta.allure.*;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
@@ -15,6 +16,8 @@ import static org.testng.Assert.assertTrue;
  * Happy-path CRUD. Every test creates its own booking, so tests can run
  * in any order (or in parallel) without depending on each other.
  */
+@Epic("Restful-Booker API")
+@Feature("Booking CRUD")
 public class BookingCrudTest extends BaseTest {
 
     private String token;
@@ -31,6 +34,8 @@ public class BookingCrudTest extends BaseTest {
                 .extract().path("bookingid");
     }
 
+    @Story("Create")
+    @Severity(SeverityLevel.BLOCKER)
     @Test(groups = {"smoke"}, description = "POST /booking creates a booking and echoes it back")
     public void createBooking() {
         Booking request = BookingFactory.random();
@@ -45,6 +50,8 @@ public class BookingCrudTest extends BaseTest {
         assertTrue(response.bookingid() > 0, "bookingid should be positive");
     }
 
+    @Story("Read")
+    @Severity(SeverityLevel.CRITICAL)
     @Test(groups = {"smoke"}, description = "GET /booking/{id} returns the stored booking")
     public void getBookingById() {
         Booking request = BookingFactory.random();
@@ -59,6 +66,8 @@ public class BookingCrudTest extends BaseTest {
         assertEquals(fetched, request);
     }
 
+    @Story("Search")
+    @Severity(SeverityLevel.NORMAL)
     @Test(groups = {"regression"}, description = "GET /booking lists ids, and filtering by name finds ours")
     public void filterBookingsByName() {
         Booking request = BookingFactory.random();
@@ -74,6 +83,8 @@ public class BookingCrudTest extends BaseTest {
                 .body("bookingid", hasItem(id));
     }
 
+    @Story("Update")
+    @Severity(SeverityLevel.CRITICAL)
     @Test(groups = {"regression"}, description = "PUT /booking/{id} replaces the whole booking")
     public void updateBooking() {
         int id = createAndGetId(BookingFactory.random());
@@ -88,6 +99,8 @@ public class BookingCrudTest extends BaseTest {
         assertEquals(bookingClient.getById(id).as(Booking.class), updated);
     }
 
+    @Story("Update")
+    @Severity(SeverityLevel.NORMAL)
     @Test(groups = {"regression"}, description = "PATCH /booking/{id} changes only the fields sent")
     public void partialUpdateBooking() {
         Booking original = BookingFactory.random();
@@ -104,6 +117,8 @@ public class BookingCrudTest extends BaseTest {
                 .body("bookingdates.checkin", equalTo(original.bookingdates().checkin()));
     }
 
+    @Story("Delete")
+    @Severity(SeverityLevel.CRITICAL)
     @Test(groups = {"smoke"}, description = "DELETE /booking/{id} removes the booking")
     public void deleteBooking() {
         int id = createAndGetId(BookingFactory.random());

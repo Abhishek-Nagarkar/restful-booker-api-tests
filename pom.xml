@@ -17,10 +17,28 @@
         <testng.version>7.10.2</testng.version>
         <jackson.version>2.17.2</jackson.version>
         <datafaker.version>2.4.2</datafaker.version>
+        <allure.version>2.29.0</allure.version>
+        <aspectj.version>1.9.22.1</aspectj.version>
 
-        <!-- Override from the command line: mvn test -Dsuite=smoke -->
+        <!-- Command-line switches:
+             mvn test -Dsuite=smoke        which TestNG suite file to run
+             mvn test -Denv=local          which environment file (src/main/resources/env/*.properties) -->
         <suite>regression</suite>
+        <env>public</env>
     </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- BOM keeps all Allure modules on the same version -->
+            <dependency>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-bom</artifactId>
+                <version>${allure.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <dependencies>
         <!-- HTTP client + fluent given/when/then DSL -->
@@ -53,6 +71,15 @@
             <artifactId>testng</artifactId>
             <version>${testng.version}</version>
         </dependency>
+        <!-- Allure: TestNG results + every HTTP request/response attached to the report -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-testng</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-rest-assured</artifactId>
+        </dependency>
     </dependencies>
 
     <build>
@@ -65,6 +92,33 @@
                     <suiteXmlFiles>
                         <suiteXmlFile>src/test/resources/suites/${suite}.xml</suiteXmlFile>
                     </suiteXmlFiles>
+                    <systemPropertyVariables>
+                        <env>${env}</env>
+                        <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
+                    </systemPropertyVariables>
+                    <!-- AspectJ agent lets Allure record @Step methods as report steps -->
+                    <argLine>
+                        -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
+                    </argLine>
+                </configuration>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.aspectj</groupId>
+                        <artifactId>aspectjweaver</artifactId>
+                        <version>${aspectj.version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+
+            <!-- mvn allure:report  -> target/site/allure-maven-plugin/index.html
+                 mvn allure:serve   -> opens the report in a browser -->
+            <plugin>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-maven</artifactId>
+                <version>2.15.2</version>
+                <configuration>
+                    <reportVersion>2.32.0</reportVersion>
+                    <resultsDirectory>allure-results</resultsDirectory>
                 </configuration>
             </plugin>
         </plugins>
